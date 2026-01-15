@@ -80,7 +80,7 @@ public class TreeMap<K extends Comparable<K>, V> implements Map<K, V> {
 
         if (root == null) {
             root = newNode;
-            root.isRed = false; // Корень
+            root.isRed = false; // Корень черный
             size = 1;
             return null;
         }
@@ -356,7 +356,7 @@ public class TreeMap<K extends Comparable<K>, V> implements Map<K, V> {
 
     private void printTree(TreeNode<K, V> node, String prefix, boolean isTail) {
         if (node != null) {
-            System.out.println(prefix + (isTail ? "└── " : "├── ") +
+            System.out.println(prefix + (isTail ? "'- " : "|- ") +
                     (node.isRed ? "R:" : "B:") + node.key + "=" + node.value);
             if (node.left != null || node.right != null) {
                 if (node.left != null) {
